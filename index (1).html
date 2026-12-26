@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کاپیتان شاپ | خرید جم فری فایر و یوسی پابجی</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1526;
+      --card: #131c33;
+      --border: #223052;
+      --primary: #00e5ff;
+      --accent: #ff9800;
+      --ok: #22c55e;
+      --warn: #eab308;
+      --bad: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', 'IRANSans', Tahoma, system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: #070b14;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .logo span { color: var(--accent); }
+    .rate-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .rate-pill strong { color: var(--ok); }
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn.primary { border-color: var(--primary); color: var(--primary); }
+    .btn.solid { background: var(--primary); color: #051018; border: none; font-weight: 800; }
+    .btn.ok { background: var(--ok); color: #05150b; border: none; font-weight: 700; }
+    .btn.bad { background: var(--bad); color: #fff; border: none; font-weight: 700; }
+    .btn.accent { background: var(--accent); color: #1a0f00; border: none; font-weight: 800; }
+    .btn.sm { padding: 4px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    .container {
+      max-width: 1180px;
+      margin: 22px auto;
+      padding: 0 5% 64px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 0.94rem; }
+    .hero-banner {
+      background: var(--card);
+      border: 1px dashed var(--accent);
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 0.88rem;
+    }
+    .hero-banner strong { color: var(--accent); display: block; margin-bottom: 4px; }
+
+    .cat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .cat-card.active, .cat-card:hover { border-color: var(--primary); }
+    .cat-card small { color: var(--muted); display: block; }
+    .cat-badge {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--ok);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 15px;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mode-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--primary);
+    }
+    .mode-pill.code { background: rgba(255, 152, 0, 0.15); color: var(--accent); }
+    .price-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+    .price-box span { color: var(--muted); display: block; font-size: 0.74rem; }
+    .price-box strong { color: #38bdf8; }
+    .price-box .wholesale strong { color: var(--ok); }
+
+    .faq { margin-top: 34px; }
+    .faq h2 { font-size: 1.2rem; margin-bottom: 12px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { color: var(--muted); margin-top: 8px; font-size: 0.9rem; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 600px;
+      padding: 22px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    input, textarea, select.full {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      margin: 6px 0;
+      font-size: 0.9rem;
+    }
+    textarea { resize: vertical; min-height: 110px; }
+    label { font-size: 0.82rem; color: var(--muted); display: block; margin-top: 6px; }
+    .card-box {
+      background: var(--surface);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .order-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .tag.pending { background: rgba(234, 179, 8, 0.2); color: var(--warn); }
+    .tag.approved { background: rgba(34, 197, 94, 0.2); color: var(--ok); }
+    .tag.rejected { background: rgba(239, 68, 68, 0.2); color: var(--bad); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+    .space-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .notice {
+      background: rgba(234, 179, 8, 0.12);
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      margin: 8px 0;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 5%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">کاپیتان<span>‌شاپ</span></div>
+      <div class="rate-pill">نرخ مرجع تتر: <strong id="usdt-rate"></strong> تومان</div>
+    </div>
+    <div class="nav-actions">
+      <a class="btn" id="soroush-header-link" href="https://splus.ir/FF_CAPTAIN" target="_blank" rel="noopener">سروش @FF_CAPTAIN</a>
+      <button class="btn" onclick="openHistory()">سفارش‌های من</button>
+      <button class="btn accent" onclick="openAdmin()">پنل ادمین</button>
+      <button class="btn primary" onclick="openCart()">سبد خرید (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>خرید جم فری فایر و یوسی پابجی در کاپیتان شاپ</h1>
+        <p>نسخه کاملاً رایگان، فوق‌سریع و بدون نیاز به فیلترشکن برای کاربران ایران. شارژ مستقیم با آیدی یا دریافت کد بسته با قیمت تکی و عمده.</p>
+      </div>
+      <div class="hero-banner">
+        <strong>همکاری و خرید عمده</strong>
+        در خرید از ۳ عدد به بالا، قیمت عمده به‌صورت خودکار محاسبه می‌شود. پس از ثبت سفارش، متن آماده را کپی کرده و همراه رسید در سروش بفرستید.
+      </div>
+    </section>
+
+    <section class="cat-strip">
+      <div class="cat-card active" id="cat-all" onclick="setCategory('all')">
+        <div><strong>همه بسته‌ها</strong><small>فری فایر و پابجی</small></div>
+        <span class="cat-badge">فعال</span>
+      </div>
+      <div class="cat-card" id="cat-ff" onclick="setCategory('ff')">
+        <div><strong>فری فایر</strong><small>جم و پک‌های محبوب</small></div>
+        <span class="cat-badge">تحویل سریع</span>
+      </div>
+      <div class="cat-card" id="cat-pubg" onclick="setCategory('pubg')">
+        <div><strong>پابجی موبایل</strong><small>یوسی و ووچر</small></div>
+        <span class="cat-badge">تحویل سریع</span>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="btn sm primary" id="tab-all" onclick="setCategory('all')">همه</button>
+        <button class="btn sm" id="tab-ff" onclick="setCategory('ff')">فری فایر</button>
+        <button class="btn sm" id="tab-pubg" onclick="setCategory('pubg')">پابجی موبایل</button>
+      </div>
+      <select id="sort-select" onchange="renderProducts()">
+        <option value="default">ترتیب پیش‌فرض</option>
+        <option value="asc">ارزان به گران</option>
+        <option value="desc">گران به ارزان</option>
+      </select>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
+
+    <section class="faq">
+      <h2>سوالات متداول کاپیتان شاپ</h2>
+      <details>
+        <summary>برای شارژ مستقیم رمز اکانت لازم است؟</summary>
+        <p>خیر. فقط آیدی بازیکن (Player ID) نیاز است و هیچ‌وقت رمز عبور اکانت از شما خواسته نمی‌شود.</p>
+      </details>
+      <details>
+        <summary>تفاوت دریافت کد و شارژ مستقیم چیست؟</summary>
+        <p>در شارژ مستقیم، بسته روی آیدی واردشده اعمال می‌شود؛ در حالت کد، کد بسته برای استفاده یا فروش مجدد تحویل داده می‌شود.</p>
+      </details>
+      <details>
+        <summary>سفارش چطور نهایی می‌شود؟</summary>
+        <p>بعد از ثبت سفارش، یک کد پیگیری و متن کامل سفارش ساخته می‌شود. آن را کپی کرده و همراه با رسید کارت‌به‌کارت در سروش (@FF_CAPTAIN) ارسال کنید.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    کاپیتان شاپ — پشتیبانی و ثبت رسید در سروش: <a id="soroush-footer-link" style="color:var(--primary);text-decoration:none" href="https://splus.ir/FF_CAPTAIN" target="_blank" rel="noopener">@FF_CAPTAIN</a>
+  </footer>
+
+  <!-- مودال سبد خرید و ثبت سفارش -->
+  <div class="modal-overlay" id="cart-modal">
+    <div class="modal">
+      <h3>ثبت سفارش کاپیتان شاپ</h3>
+      <div id="cart-items-list" style="margin: 10px 0;"></div>
+      <div id="cart-summary" style="margin: 10px 0; color: var(--muted);"></div>
+
+      <div class="row" style="margin-bottom:6px;">
+        <button class="btn sm primary" id="mode-uid" onclick="setDeliveryMode('uid')">شارژ مستقیم با آیدی</button>
+        <button class="btn sm" id="mode-code" onclick="setDeliveryMode('code')">دریافت کد بسته</button>
+      </div>
+
+      <input type="text" id="player-id" placeholder="آیدی بازی (Player ID)" />
+      <input type="text" id="contact" placeholder="آیدی سروش / تلگرام یا شماره تماس" />
+
+      <div class="card-box">
+        <div class="space-between">
+          <div><strong>شماره کارت:</strong> <span id="my-card" dir="ltr"></span></div>
+          <button class="btn sm" onclick="copyText(shopSettings.cardNumber, 'شماره کارت کپی شد!')">کپی</button>
+        </div>
+        <div><strong>به نام:</strong> <span id="my-name"></span></div>
+        <small style="color: var(--muted);">پس از واریز، رسید و متن سفارش را در سروش ارسال کنید.</small>
+      </div>
+
+      <div class="row">
+        <button class="btn solid" style="flex:1" onclick="createOrder()">ثبت سفارش و ساخت پیام سروش</button>
+        <button class="btn" onclick="clearCart()">خالی کردن سبد</button>
+        <button class="btn" onclick="closeModal('cart-modal')">بستن</button>
+      </div>
+      <div id="order-receipt" style="margin-top: 12px;"></div>
+    </div>
+  </div>
+
+  <!-- مودال تاریخچه سفارش‌های کاربر -->
+  <div class="modal-overlay" id="history-modal">
+    <div class="modal">
+      <h3>سفارش‌های ثبت‌شده در این مرورگر</h3>
+      <div id="history-list" style="margin-top:10px;"></div>
+      <div class="row">
+        <button class="btn" onclick="closeModal('history-modal')">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال پنل ادمین -->
+  <div class="modal-overlay" id="admin-modal">
+    <div class="modal">
+      <div class="space-between">
+        <h3>پنل مدیریت کاپیتان شاپ</h3>
+        <button class="btn sm" onclick="closeModal('admin-modal')">بستن</button>
+      </div>
+
+      <div id="admin-login">
+        <p style="color:var(--muted); font-size:0.88rem; margin:8px 0;">برای ورود به پنل ادمین رمز عبور را وارد کنید.</p>
+        <input type="password" id="admin-pass-input" placeholder="رمز ورود پنل ادمین" onkeydown="if(event.key==='Enter') loginAdmin()" />
+        <div class="row">
+          <button class="btn solid" style="flex:1" onclick="loginAdmin()">ورود به پنل</button>
+        </div>
+      </div>
+
+      <div id="admin-dashboard" style="display:none;">
+        <div class="notice">
+          این سایت بدون سرور است؛ تمام تغییرات قیمت، محصولات، تنظیمات و وضعیت سفارش‌ها در مرورگر همین دستگاه ذخیره می‌شوند.
+        </div>
+
+        <div class="admin-tabs">
+          <button class="btn sm primary" id="atab-orders" onclick="setAdminTab('orders')">سفارش‌ها</button>
+          <button class="btn sm" id="atab-products" onclick="setAdminTab('products')">مدیریت محصولات</button>
+          <button class="btn sm" id="atab-settings" onclick="setAdminTab('settings')">تنظیمات و رمز</button>
+          <button class="btn sm bad" style="margin-right:auto" onclick="logoutAdmin()">خروج</button>
+        </div>
+
+        <!-- تب سفارش‌ها -->
+        <div class="admin-section active" id="asec-orders">
+          <div class="row" style="margin-bottom:10px;">
+            <button class="btn sm" onclick="renderAdminOrders()">بروزرسانی لیست</button>
+            <button class="btn sm bad" onclick="clearAllOrders()">پاک کردن همه سفارش‌ها</button>
+          </div>
+          <div id="admin-orders-list"></div>
+        </div>
+
+        <!-- تب محصولات -->
+        <div class="admin-section" id="asec-products">
+          <div class="card-box" style="margin-top:0;">
+            <strong>افزودن بسته جدید</strong>
+            <div class="grid-2">
+              <input type="text" id="new-p-name" placeholder="نام بسته (مثلاً 310 جم فری فایر)" />
+              <select class="full" id="new-p-cat">
+                <option value="ff">فری فایر</option>
+                <option value="pubg">پابجی موبایل</option>
+              </select>
+            </div>
+            <div class="grid-2">
+              <input type="number" id="new-p-retail" placeholder="قیمت تکی (تومان)" />
+              <input type="number" id="new-p-wholesale" placeholder="قیمت عمده 3+ (تومان)" />
+            </div>
+            <select class="full" id="new-p-mode">
+              <option value="uid">شارژ مستقیم با آیدی</option>
+              <option value="code">دریافت کد بسته</option>
+            </select>
+            <button class="btn ok sm" style="margin-top:6px;" onclick="addProduct()">افزودن محصول</button>
+          </div>
+          <div id="admin-products-list"></div>
+        </div>
+
+        <!-- تب تنظیمات -->
+        <div class="admin-section" id="asec-settings">
+          <label>نرخ مرجع تتر (تومان)</label>
+          <input type="number" id="set-usdt" />
+          <label>شماره کارت</label>
+          <input type="text" id="set-card" dir="ltr" />
+          <label>نام صاحب کارت</label>
+          <input type="text" id="set-holder" />
+          <label>آیدی سروش (بدون @)</label>
+          <input type="text" id="set-soroush" dir="ltr" />
+          <label>رمز جدید پنل ادمین (اختیاری)</label>
+          <input type="password" id="set-pass" placeholder="اگر خالی بگذارید رمز فعلی حفظ می‌شود" />
+          <div class="row" style="margin-top:12px;">
+            <button class="btn solid" onclick="saveSettings()">ذخیره تنظیمات</button>
+            <button class="btn" onclick="resetDefaults()">بازگشت به مقادیر پیش‌فرض</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEYS = {
+      orders: 'captain_shop_orders_v2',
+      products: 'captain_shop_products_v3',
+      settings: 'captain_shop_settings_v2',
+      adminSession: 'captain_shop_admin_logged_in'
+    };
+
+    const DEFAULT_SETTINGS = {
+      cardNumber: '6037-7015-8096-2097',
+      cardHolder: 'ده ده ساقی',
+      soroushId: 'FF_CAPTAIN',
+      usdtRate: 75000,
+      adminPass: '123456'
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+            "id": 1,
+            "cat": "ff",
+            "name": "Level Up - Level 6",
+            "retail": 105000,
+            "wholesale": 100000,
+            "mode": "uid"
+      },
+      {
+            "id": 2,
+            "cat": "ff",
+            "name": "Level Up - Level 10",
+            "retail": 170000,
+            "wholesale": 162000,
+            "mode": "uid"
+      },
+      {
+            "id": 3,
+            "cat": "ff",
+            "name": "Level Up - Level 15",
+            "retail": 170000,
+            "wholesale": 162000,
+            "mode": "uid"
+      },
+      {
+            "id": 4,
+            "cat": "ff",
+            "name": "Level Up - Level 20",
+            "retail": 170000,
+            "wholesale": 162000,
+            "mode": "uid"
+      },
+      {
+            "id": 5,
+            "cat": "ff",
+            "name": "Level Up - Level 25",
+            "retail": 170000,
+            "wholesale": 162000,
+            "mode": "uid"
+      },
+      {
+            "id": 6,
+            "cat": "ff",
+            "name": "Level Up - Level 30",
+            "retail": 295000,
+            "wholesale": 282000,
+            "mode": "uid"
+      },
+      {
+            "id": 7,
+            "cat": "ff",
+            "name": "110 جم فری فایر",
+            "retail": 290000,
+            "wholesale": 278000,
+            "mode": "uid"
+      },
+      {
+            "id": 8,
+            "cat": "ff",
+            "name": "231 جم فری فایر",
+            "retail": 570000,
+            "wholesale": 545000,
+            "mode": "uid"
+      },
+      {
+            "id": 9,
+            "cat": "ff",
+            "name": "583 جم فری فایر",
+            "retail": 1478000,
+            "wholesale": 1415000,
+            "mode": "uid"
+      },
+      {
+            "id": 10,
+            "cat": "ff",
+            "name": "1188 جم فری فایر",
+            "retail": 2956000,
+            "wholesale": 2830000,
+            "mode": "uid"
+      },
+      {
+            "id": 11,
+            "cat": "ff",
+            "name": "2420 جم فری فایر",
+            "retail": 5866000,
+            "wholesale": 5620000,
+            "mode": "uid"
+      },
+      {
+            "id": 12,
+            "cat": "ff",
+            "name": "هفتگی با آیدی",
+            "retail": 600000,
+            "wholesale": 575000,
+            "mode": "uid"
+      },
+      {
+            "id": 13,
+            "cat": "ff",
+            "name": "ماهانه با آیدی",
+            "retail": 2973000,
+            "wholesale": 2845000,
+            "mode": "uid"
+      }
+];
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let shopSettings = { ...DEFAULT_SETTINGS, ...loadJSON(KEYS.settings, {}) };
+    let products = loadJSON(KEYS.products, DEFAULT_PRODUCTS);
+    let activeCategory = 'all';
+    let deliveryMode = 'uid';
+    let cart = [];
+
+    function formatPrice(n) {
+      return Number(n || 0).toLocaleString('fa-IR');
+    }
+
+    function applySettingsToUI() {
+      const soroushUrl = 'https://splus.ir/' + shopSettings.soroushId.replace('@', '');
+      document.getElementById('my-card').innerText = shopSettings.cardNumber;
+      document.getElementById('my-name').innerText = shopSettings.cardHolder;
+      document.getElementById('usdt-rate').innerText = formatPrice(shopSettings.usdtRate);
+
+      const hLink = document.getElementById('soroush-header-link');
+      const fLink = document.getElementById('soroush-footer-link');
+      hLink.href = soroushUrl;
+      hLink.innerText = 'سروش @' + shopSettings.soroushId.replace('@', '');
+      fLink.href = soroushUrl;
+      fLink.innerText = '@' + shopSettings.soroushId.replace('@', '');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      ['all', 'ff', 'pubg'].forEach(k => {
+        document.getElementById('cat-' + k).classList.toggle('active', k === cat);
+        document.getElementById('tab-' + k).classList.toggle('primary', k === cat);
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const sort = document.getElementById('sort-select').value;
+      let list = activeCategory === 'all' ? [...products] : products.filter(p => p.cat === activeCategory);
+      if (sort === 'asc') list.sort((a, b) => a.retail - b.retail);
+      if (sort === 'desc') list.sort((a, b) => b.retail - a.retail);
+
+      document.getElementById('product-grid').innerHTML = list.map(p => `
+        <div class="product-card">
+          <div>
+            <span class="mode-pill ${p.mode === 'code' ? 'code' : ''}">
+              ${p.mode === 'code' ? '🎟 دریافت کد' : '⚡ شارژ مستقیم با آیدی'}
+            </span>
+            <h3>${p.name}</h3>
+          </div>
+          <div class="price-box">
+            <div><span>تکی</span><strong>${formatPrice(p.retail)}</strong></div>
+            <div class="wholesale"><span>عمده (3+)</span><strong>${formatPrice(p.wholesale)}</strong></div>
+          </div>
+          <button class="btn solid" onclick="addCart(${p.id})">افزودن به سبد</button>
+        </div>
+      `).join('');
+    }
+
+    function setDeliveryMode(mode) {
+      deliveryMode = mode;
+      document.getElementById('mode-uid').classList.toggle('primary', mode === 'uid');
+      document.getElementById('mode-code').classList.toggle('primary', mode === 'code');
+      document.getElementById('player-id').style.display = mode === 'uid' ? 'block' : 'none';
+    }
+
+    function unitPrice(item) { return item.qty >= 3 ? item.wholesale : item.retail; }
+
+    function updateCartBadge() {
+      document.getElementById('cart-count').innerText = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function addCart(id) {
+      const existing = cart.find(i => i.id === id);
+      if (existing) existing.qty += 1;
+      else {
+        const prod = products.find(p => p.id === id);
+        if (prod) cart.push({ ...prod, qty: 1 });
+      }
+      updateCartBadge();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartBadge();
+      renderCartContent();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartBadge();
+      renderCartContent();
+      document.getElementById('order-receipt').innerHTML = '';
+    }
+
+    function renderCartContent() {
+      const listEl = document.getElementById('cart-items-list');
+      const sumEl = document.getElementById('cart-summary');
+      if (!cart.length) {
+        listEl.innerHTML = '';
+        sumEl.innerHTML = 'سبد خرید خالی است.';
+        return;
+      }
+      listEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:0.78rem; color:var(--muted);">
+              نرخ فعلی: ${formatPrice(unitPrice(item))} تومان ${item.qty >= 3 ? '(عمده)' : '(تکی)'}
+            </div>
+          </div>
+          <div class="row" style="margin-top:0;">
+            <button class="btn sm" onclick="changeQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="btn sm" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+      const total = cart.reduce((s, i) => s + unitPrice(i) * i.qty, 0);
+      sumEl.innerHTML = `قابل پرداخت: <strong style="color:var(--primary)">${formatPrice(total)} تومان</strong>`;
+    }
+
+    function openCart() {
+      setDeliveryMode(deliveryMode);
+      renderCartContent();
+      document.getElementById('order-receipt').innerHTML = '';
+      document.getElementById('cart-modal').style.display = 'flex';
+    }
+
+    function generateOrderCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = 'CS-';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+
+    async function copyText(text, msg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        alert(msg);
+      } catch {
+        prompt('متن زیر را کپی کنید:', text);
+      }
+    }
+
+    function getHistory() {
+      return loadJSON(KEYS.orders, []);
+    }
+
+    function saveHistory(list) {
+      localStorage.setItem(KEYS.orders, JSON.stringify(list));
+    }
+
+    function saveOrderToHistory(order) {
+      const list = getHistory();
+      list.unshift(order);
+      saveHistory(list.slice(0, 50));
+    }
+
+    function createOrder() {
+      const playerId = deliveryMode === 'uid' ? document.getElementById('player-id').value.trim() : 'دریافت کد';
+      const contact = document.getElementById('contact').value.trim();
+      if (!cart.length || !contact || (deliveryMode === 'uid' && !playerId)) {
+        return alert('سبد خرید، اطلاعات تحویل و راه ارتباطی را کامل کنید.');
+      }
+
+      const total = cart.reduce((s, i) => s + unitPrice(i) * i.qty, 0);
+      const code = generateOrderCode();
+      const modeLabel = deliveryMode === 'uid' ? 'شارژ مستقیم با آیدی' : 'دریافت کد بسته';
+      const itemsText = cart.map(i => `- ${i.name} (تعداد: ${i.qty})`).join('\n');
+
+      const messageText =
+        `سفارش جدید کاپیتان شاپ\n` +
+        `کد پیگیری: ${code}\n` +
+        `روش تحویل: ${modeLabel}\n` +
+        `آیدی بازی: ${playerId}\n` +
+        `راه ارتباطی: ${contact}\n` +
+        `اقلام:\n${itemsText}\n` +
+        `مبلغ کل: ${formatPrice(total)} تومان`;
+
+      saveOrderToHistory({
+        code,
+        modeLabel,
+        playerId,
+        contact,
+        total,
+        status: 'pending',
+        items: cart.map(i => `${i.name} (×${i.qty})`).join('، '),
+        date: new Date().toLocaleString('fa-IR')
+      });
+
+      cart = [];
+      updateCartBadge();
+      renderCartContent();
+
+      const soroushUrl = 'https://splus.ir/' + shopSettings.soroushId.replace('@', '');
+      document.getElementById('order-receipt').innerHTML = `
+        <div class="card-box" style="border-color: var(--ok);">
+          <div class="space-between">
+            <div>سفارش آماده است! کد: <strong dir="ltr">${code}</strong></div>
+            <button class="btn sm" onclick="copyText('${code}', 'کد پیگیری کپی شد!')">کپی کد</button>
+          </div>
+          <textarea id="order-msg-box" readonly>${messageText}</textarea>
+          <div class="row">
+            <button class="btn accent" style="flex:1" onclick="copyText(document.getElementById('order-msg-box').value, 'متن سفارش کپی شد! حالا در سروش ارسال کنید.')">کپی متن سفارش</button>
+            <a class="btn ok" style="flex:1" href="${soroushUrl}" target="_blank" rel="noopener">ورود به سروش @${shopSettings.soroushId.replace('@', '')}</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function getStatusInfo(status) {
+      const map = {
+        pending: { label: 'در انتظار تایید', cls: 'pending' },
+        approved: { label: 'تایید و انجام شد', cls: 'approved' },
+        rejected: { label: 'رد شد', cls: 'rejected' }
+      };
+      return map[status] || map.pending;
+    }
+
+    function openHistory() {
+      const list = getHistory();
+      const box = document.getElementById('history-list');
+      if (!list.length) {
+        box.innerHTML = '<p style="color:var(--muted)">هنوز سفارشی در این مرورگر ثبت نکرده‌اید.</p>';
+      } else {
+        box.innerHTML = list.map(o => {
+          const st = getStatusInfo(o.status);
+          return `
+            <div class="order-item">
+              <div class="space-between">
+                <strong dir="ltr">${o.code}</strong>
+                <span class="tag ${st.cls}">${st.label}</span>
+              </div>
+              <div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">
+                ${o.items} | ${o.modeLabel}<br>
+                آیدی: ${o.playerId} | مبلغ: ${formatPrice(o.total)} تومان<br>
+                زمان: ${o.date}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('history-modal').style.display = 'flex';
+    }
+
+    // ---------- پنل ادمین ----------
+    function openAdmin() {
+      const loggedIn = sessionStorage.getItem(KEYS.adminSession) === '1';
+      document.getElementById('admin-login').style.display = loggedIn ? 'none' : 'block';
+      document.getElementById('admin-dashboard').style.display = loggedIn ? 'block' : 'none';
+      document.getElementById('admin-pass-input').value = '';
+      if (loggedIn) {
+        setAdminTab('orders');
+        fillSettingsForm();
+      }
+      document.getElementById('admin-modal').style.display = 'flex';
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById('admin-pass-input').value;
+      if (pass !== shopSettings.adminPass) {
+        return alert('رمز عبور اشتباه است.');
+      }
+      sessionStorage.setItem(KEYS.adminSession, '1');
+      document.getElementById('admin-login').style.display = 'none';
+      document.getElementById('admin-dashboard').style.display = 'block';
+      setAdminTab('orders');
+      fillSettingsForm();
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem(KEYS.adminSession);
+      document.getElementById('admin-dashboard').style.display = 'none';
+      document.getElementById('admin-login').style.display = 'block';
+    }
+
+    function setAdminTab(tab) {
+      ['orders', 'products', 'settings'].forEach(t => {
+        document.getElementById('atab-' + t).classList.toggle('primary', t === tab);
+        document.getElementById('asec-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'orders') renderAdminOrders();
+      if (tab === 'products') renderAdminProducts();
+      if (tab === 'settings') fillSettingsForm();
+    }
+
+    function renderAdminOrders() {
+      const list = getHistory();
+      const box = document.getElementById('admin-orders-list');
+      if (!list.length) {
+        box.innerHTML = '<p style="color:var(--muted)">هیچ سفارشی ثبت نشده است.</p>';
+        return;
+      }
+      box.innerHTML = list.map((o, idx) => {
+        const st = getStatusInfo(o.status);
+        return `
+          <div class="order-item">
+            <div class="space-between">
+              <strong dir="ltr">${o.code}</strong>
+              <span class="tag ${st.cls}">${st.label}</span>
+            </div>
+            <div style="font-size:0.84rem; color:var(--muted); margin-top:4px;">
+              ${o.items} | ${o.modeLabel}<br>
+              آیدی: ${o.playerId} | تماس: ${o.contact}<br>
+              مبلغ: ${formatPrice(o.total)} تومان | ${o.date}
+            </div>
+            <div class="row">
+              <button class="btn ok sm" onclick="updateOrderStatus(${idx}, 'approved')">تایید</button>
+              <button class="btn bad sm" onclick="updateOrderStatus(${idx}, 'rejected')">رد</button>
+              <button class="btn sm" onclick="updateOrderStatus(${idx}, 'pending')">در انتظار</button>
+              <button class="btn sm" onclick="deleteOrder(${idx})">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateOrderStatus(idx, status) {
+      const list = getHistory();
+      if (!list[idx]) return;
+      list[idx].status = status;
+      saveHistory(list);
+      renderAdminOrders();
+    }
+
+    function deleteOrder(idx) {
+      const list = getHistory();
+      list.splice(idx, 1);
+      saveHistory(list);
+      renderAdminOrders();
+    }
+
+    function clearAllOrders() {
+      if (!confirm('همه سفارش‌های ذخیره‌شده در این مرورگر پاک شوند؟')) return;
+      saveHistory([]);
+      renderAdminOrders();
+    }
+
+    function renderAdminProducts() {
+      const box = document.getElementById('admin-products-list');
+      box.innerHTML = products.map((p, idx) => `
+        <div class="order-item">
+          <div class="space-between">
+            <strong>${p.name}</strong>
+            <button class="btn bad sm" onclick="deleteProduct(${idx})">حذف</button>
+          </div>
+          <div class="grid-2" style="margin-top:6px;">
+            <div>
+              <label>تکی (تومان)</label>
+              <input type="number" id="ed-r-${idx}" value="${p.retail}" />
+            </div>
+            <div>
+              <label>عمده 3+ (تومان)</label>
+              <input type="number" id="ed-w-${idx}" value="${p.wholesale}" />
+            </div>
+          </div>
+          <button class="btn solid sm" onclick="updateProductPrice(${idx})">ذخیره قیمت</button>
+        </div>
+      `).join('');
+    }
+
+    function addProduct() {
+      const name = document.getElementById('new-p-name').value.trim();
+      const cat = document.getElementById('new-p-cat').value;
+      const retail = Number(document.getElementById('new-p-retail').value);
+      const wholesale = Number(document.getElementById('new-p-wholesale').value);
+      const mode = document.getElementById('new-p-mode').value;
+      if (!name || !retail || !wholesale) {
+        return alert('نام بسته، قیمت تکی و قیمت عمده را وارد کنید.');
+      }
+      const nextId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+      products.push({ id: nextId, cat, name, retail, wholesale, mode });
+      localStorage.setItem(KEYS.products, JSON.stringify(products));
+      document.getElementById('new-p-name').value = '';
+      document.getElementById('new-p-retail').value = '';
+      document.getElementById('new-p-wholesale').value = '';
+      renderProducts();
+      renderAdminProducts();
+    }
+
+    function updateProductPrice(idx) {
+      const retail = Number(document.getElementById('ed-r-' + idx).value);
+      const wholesale = Number(document.getElementById('ed-w-' + idx).value);
+      if (!retail || !wholesale) return alert('قیمت معتبر وارد کنید.');
+      products[idx].retail = retail;
+      products[idx].wholesale = wholesale;
+      localStorage.setItem(KEYS.products, JSON.stringify(products));
+      renderProducts();
+      alert('قیمت محصول بروزرسانی شد.');
+    }
+
+    function deleteProduct(idx) {
+      if (!confirm('این محصول حذف شود؟')) return;
+      products.splice(idx, 1);
+      localStorage.setItem(KEYS.products, JSON.stringify(products));
+      renderProducts();
+      renderAdminProducts();
+    }
+
+    function fillSettingsForm() {
+      document.getElementById('set-usdt').value = shopSettings.usdtRate;
+      document.getElementById('set-card').value = shopSettings.cardNumber;
+      document.getElementById('set-holder').value = shopSettings.cardHolder;
+      document.getElementById('set-soroush').value = shopSettings.soroushId;
+      document.getElementById('set-pass').value = '';
+    }
+
+    function saveSettings() {
+      const usdtRate = Number(document.getElementById('set-usdt').value);
+      const cardNumber = document.getElementById('set-card').value.trim();
+      const cardHolder = document.getElementById('set-holder').value.trim();
+      const soroushId = document.getElementById('set-soroush').value.trim().replace('@', '');
+      const newPass = document.getElementById('set-pass').value;
+
+      if (!usdtRate || !cardNumber || !cardHolder || !soroushId) {
+        return alert('همه فیلدهای اصلی را پر کنید.');
+      }
+
+      shopSettings = {
+        ...shopSettings,
+        usdtRate,
+        cardNumber,
+        cardHolder,
+        soroushId,
+        adminPass: newPass ? newPass : shopSettings.adminPass
+      };
+      localStorage.setItem(KEYS.settings, JSON.stringify(shopSettings));
+      applySettingsToUI();
+      alert('تنظیمات ذخیره شد.');
+    }
+
+    function resetDefaults() {
+      if (!confirm('همه تنظیمات و محصولات به حالت پیش‌فرض برگردند؟')) return;
+      localStorage.removeItem(KEYS.settings);
+      localStorage.removeItem(KEYS.products);
+      shopSettings = { ...DEFAULT_SETTINGS };
+      products = [...DEFAULT_PRODUCTS];
+      applySettingsToUI();
+      renderProducts();
+      renderAdminProducts();
+      fillSettingsForm();
+      alert('بازنشانی انجام شد.');
+    }
+
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    applySettingsToUI();
+    renderProducts();
+  </script>
+</body>
+</html>
